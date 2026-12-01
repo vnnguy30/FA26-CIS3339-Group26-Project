@@ -159,7 +159,9 @@ router.put("/update/:id", requireAuth, requireRole("editor"), (req, res, next) =
 });
 
 // API endpoint to PUT -> add attendee to event
-// Both the event and the client must exist in the user's org, otherwise 404.
+// B1: the event and the client must both exist in the logged-in user's org,
+// otherwise 404. Registering someone who is already registered respond 200 with:
+// { message: 'Already registered' } and add no duplicate.
 router.put("/register", requireAuth, requireRole("editor"), (req, res, next) => {
   events.findOne(
     withOrg({ _id: req.query.event }, req),
@@ -173,22 +175,27 @@ router.put("/register", requireAuth, requireRole("editor"), (req, res, next) => 
           if (error) return next(error);
           if (!client) return next(httpError(404, "Not found"));
 
-          // only add attendee if not yet signed up
-          const alreadyRegistered = event.attendees.some(
+          // already signed up -> nothing is added and this is not an error
+          const alreadyRegistered = (event.attendees || []).some(
             (id) => id.toString() === client._id.toString()
           );
           if (alreadyRegistered) {
-            return res.status(400).send("Client already added to event");
+            return res.status(200).json({ message: "Already registered" });
           }
 
+          // $addToSet instead of $push, so even a double submit that slips past
+          // the check above can never store the same attendee twice
           events.findOneAndUpdate(
             withOrg({ _id: event._id }, req),
-            { $push: { attendees: client._id } },
-            (error) => {
+            { $addToSet: { attendees: client._id } },
+            { new: true },
+            (error, updatedEvent) => {
               if (error) {
                 return next(error);
+              } else if (!updatedEvent) {
+                return next(httpError(404, "Not found"));
               } else {
-                res.status(200).send("Client added to event");
+                res.status(200).json(updatedEvent);
               }
             }
           );
@@ -199,6 +206,8 @@ router.put("/register", requireAuth, requireRole("editor"), (req, res, next) => 
 });
 
 // API endpoint to PUT -> remove attendee from event
+// B1: same 404 rules, and deregistering someone who was never registered is not
+// an error either: respond 200 with { message: 'Not registered' }.
 router.put("/deregister", requireAuth, requireRole("editor"), (req, res, next) => {
   events.findOne(
     withOrg({ _id: req.query.event }, req),
@@ -212,14 +221,25 @@ router.put("/deregister", requireAuth, requireRole("editor"), (req, res, next) =
           if (error) return next(error);
           if (!client) return next(httpError(404, "Not found"));
 
+          // not signed up -> nothing is removed and this is not an error
+          const isRegistered = (event.attendees || []).some(
+            (id) => id.toString() === client._id.toString()
+          );
+          if (!isRegistered) {
+            return res.status(200).json({ message: "Not registered" });
+          }
+
           events.findOneAndUpdate(
             withOrg({ _id: event._id }, req),
             { $pull: { attendees: client._id } },
-            (error) => {
+            { new: true },
+            (error, updatedEvent) => {
               if (error) {
                 return next(error);
+              } else if (!updatedEvent) {
+                return next(httpError(404, "Not found"));
               } else {
-                res.send("Client deregistered with event");
+                res.status(200).json(updatedEvent);
               }
             }
           );
