@@ -35,7 +35,7 @@ This is how I used AI while preparing my B1 work. The prompts are in my own word
 
 **AI helped with:** Summarizing the B1 requirements, locating likely files from screenshots, interpreting my teammate’s update, and creating a test checklist.
 
-**I did / decided:** I provided the project materials, screenshots, and team update; asked follow-up questions specific to my assigned task; and identified `backend/routes/events.js` as the file to inspect and update. **[Add your implementation decisions and tests here after you complete them.]**
+**I did / decided:** I provided the project materials, screenshots, and team update; asked follow-up questions specific to my assigned task; and identified `backend/routes/events.js` as the file to inspect and update. 
 
 ## What I learned
 
