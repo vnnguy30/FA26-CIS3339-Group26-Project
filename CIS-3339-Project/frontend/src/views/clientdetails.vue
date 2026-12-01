@@ -326,7 +326,13 @@ async function refreshEvents() {
 async function removeClientFromEvent(clientId, eventId) {
   try {
     const response = await deregisterAttendee(eventId, clientId)
-    toast.success(response)
+    // B1: the backend answers { message: 'Not registered' } when the client was
+    // never on the event, and the updated event document when one was removed
+    if (response?.message) {
+      toast.info(response.message)
+    } else {
+      toast.success('Client removed from event')
+    }
   } catch (error) {
     toast.error(error.message)
   }
@@ -342,7 +348,16 @@ async function removeClientFromEvent(clientId, eventId) {
 async function addClientToEvent() {
   try {
     const clientId = client.value._id
-    await Promise.all(eventsSelected.value.map((event) => registerAttendee(event._id, clientId)))
+    const responses = await Promise.all(
+      eventsSelected.value.map((event) => registerAttendee(event._id, clientId))
+    )
+    // B1: an event the client was already on comes back as { message: ... }
+    const skipped = responses.filter((r) => r?.message).length
+    if (skipped) {
+      toast.info(`${skipped} already registered`)
+    } else {
+      toast.success('Client added to the selected events')
+    }
     await refreshEvents()
     eventsSelected.value = []
   } catch (error) {
