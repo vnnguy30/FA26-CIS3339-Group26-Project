@@ -50,3 +50,32 @@ To start up the backend for devlopment run:
 ## Postman Documentation
 
 More details about the API endpoints can be be found at <https://documenter.getpostman.com/view/25012176/2s9Y5Zv1xz>
+
+## Event registration (B1)
+
+A client is registered for an event by storing the client's id in that
+event's `attendees` array. There is no separate registration document.
+
+| Operation | Route | Requires |
+| --- | --- | --- |
+| Register | `PUT /events/register?event=<eventId>&client=<clientId>` | `requireAuth` + `requireRole('editor')` |
+| Deregister | `PUT /events/deregister?event=<eventId>&client=<clientId>` | `requireAuth` + `requireRole('editor')` |
+
+Both routes look up the event and the client through `withOrg()`, so the
+organization always comes from the JWT and never from the query string. If
+either record is missing, or belongs to a different organization, the
+response is `404 { "error": "Not found" }`.
+
+| Case | Status | Body |
+| --- | --- | --- |
+| Registered, first time | 200 | the updated event document |
+| Already registered | 200 | `{ "message": "Already registered" }` |
+| Deregistered, first time | 200 | the updated event document |
+| Was not registered | 200 | `{ "message": "Not registered" }` |
+
+Registering the same client twice is not an error and never stores a second
+attendee: the route checks the array first, and the update uses `$addToSet`.
+Deregistering a client who is not on the event is not an error either.
+
+An event that still has attendees cannot be deleted and returns `409`.
+Deregister everyone first.
