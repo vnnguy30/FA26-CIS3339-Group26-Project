@@ -93,12 +93,12 @@ function buildSeedData(orgId) {
   const addr = (line1, city, county, zip) => ({ line1, city, county, zip });
 
   const clientDocs = [
-    { _id: seedId(101), firstName: 'Maria', lastName: 'Garcia', email: 'maria.garcia@example.com', phoneNumber: { primary: '713-555-0101' }, address: addr('1200 Main St', 'Houston', 'Harris', '77002') },
-    { _id: seedId(102), firstName: 'James', middleName: 'T', lastName: 'Nguyen', email: 'james.nguyen@example.com', phoneNumber: { primary: '713-555-0102', alternate: '713-555-0112' }, address: addr('455 Bellaire Blvd', 'Houston', 'Harris', '77074') },
-    { _id: seedId(103), firstName: 'Aisha', lastName: 'Johnson', email: 'aisha.johnson@example.com', phoneNumber: { primary: '713-555-0103' }, address: addr('89 Westheimer Rd', 'Houston', 'Harris', '77077') },
-    { _id: seedId(104), firstName: 'Carlos', lastName: 'Ramirez', email: 'carlos.ramirez@example.com', phoneNumber: { primary: '281-555-0104' }, address: addr('310 Cypress Ln', 'Katy', 'Harris', '77449') },
-    { _id: seedId(105), firstName: 'Linda', lastName: 'Patel', email: 'linda.patel@example.com', phoneNumber: { primary: '281-555-0105' }, address: addr('742 Oak Dr', 'Sugar Land', 'Fort Bend', '77478') },
-    { _id: seedId(106), firstName: 'Robert', lastName: 'Williams', email: 'robert.williams@example.com', phoneNumber: { primary: '713-555-0106' }, address: addr('18 Elm St', 'Houston', 'Harris', '77074') }
+    { _id: seedId(101), firstName: 'Maria', lastName: 'Garcia', email: 'maria.garcia@example.com', phoneNumber: { primary: '7135550101' }, address: addr('1200 Main St', 'Houston', 'Harris', '77002') },
+    { _id: seedId(102), firstName: 'James', middleName: 'T', lastName: 'Nguyen', email: 'james.nguyen@example.com', phoneNumber: { primary: '7135550102', alternate: '7135550112' }, address: addr('455 Bellaire Blvd', 'Houston', 'Harris', '77074') },
+    { _id: seedId(103), firstName: 'Aisha', lastName: 'Johnson', email: 'aisha.johnson@example.com', phoneNumber: { primary: '7135550103' }, address: addr('89 Westheimer Rd', 'Houston', 'Harris', '77077') },
+    { _id: seedId(104), firstName: 'Carlos', lastName: 'Ramirez', email: 'carlos.ramirez@example.com', phoneNumber: { primary: '2815550104' }, address: addr('310 Cypress Ln', 'Katy', 'Harris', '77449') },
+    { _id: seedId(105), firstName: 'Linda', lastName: 'Patel', email: 'linda.patel@example.com', phoneNumber: { primary: '2815550105' }, address: addr('742 Oak Dr', 'Sugar Land', 'Fort Bend', '77478') },
+    { _id: seedId(106), firstName: 'Robert', lastName: 'Williams', email: 'robert.williams@example.com', phoneNumber: { primary: '7135550106' }, address: addr('18 Elm St', 'Houston', 'Harris', '77074') }
   ].map((c) => ({ ...c, orgs: [orgId] }));
 
   const serviceDocs = [

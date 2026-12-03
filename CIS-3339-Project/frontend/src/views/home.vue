@@ -55,10 +55,10 @@
             <!-- Start of error alert -->
             <div class="mt-12 bg-red-50" v-if="error">
               <h3 class="px-4 py-1 text-4xl font-bold text-white bg-red-800">
-                {{ error.title }}
+                Something went wrong
               </h3>
               <p class="p-4 text-lg font-bold text-red-900">
-                {{ error.message }}
+                {{ error }}
               </p>
             </div>
             <!-- End of error alert -->
@@ -110,10 +110,10 @@
             <!-- Start of error alert -->
             <div class="mt-12 bg-red-50" v-if="zipError">
               <h3 class="px-4 py-1 text-4xl font-bold text-white bg-red-800">
-                {{ zipError.title }}
+                Something went wrong
               </h3>
               <p class="p-4 text-lg font-bold text-red-900">
-                {{ zipError.message }}
+                {{ zipError }}
               </p>
             </div>
             <!-- End of error alert -->
