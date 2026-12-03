@@ -192,7 +192,10 @@ async function main() {
   const orgId = new mongoose.Types.ObjectId(process.env.ORG_ID.trim());
 
   try {
-    await mongoose.connect(process.env.MONGO_URL, { serverSelectionTimeoutMS: 5000 });
+await mongoose.connect(process.env.MONGO_URL, {
+  serverSelectionTimeoutMS: 5000,
+  family: 4
+});  
   } catch (err) {
     console.error('db:init stopped: could not connect to MongoDB (' + err.message + ')');
     console.error('Is MongoDB running, and is MONGO_URL correct?');
