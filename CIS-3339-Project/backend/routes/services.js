@@ -5,6 +5,7 @@ const router = express.Router();
 // import services schema
 const { services, events } = require('../models/models');
 const httpError = require('../utils/httpError');
+const escapeRegex = require('../utils/escapeRegex');
 
 // Middleware for authorization. For API calls that require authorization, this middleware checks if the header of API calls have a valid security token. If no security token or invalid security token, then the API call is not made.
 const requireAuth = require('../auth/requireAuth');

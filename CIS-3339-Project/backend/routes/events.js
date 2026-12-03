@@ -11,6 +11,7 @@ const { withOrg, stripOrgFields } = require("../utils/withOrg");
 // importing data model schemas
 const { events, clients } = require("../models/models");
 const httpError = require("../utils/httpError");
+const escapeRegex = require('../utils/escapeRegex');
 
 // API endpoint to get all events for org
 router.get("/", requireAuth, (req, res, next) => {

@@ -12,7 +12,7 @@ const { withOrg, stripOrgFields } = require('../utils/withOrg');
 // importing data model schemas
 const { clients, events } = require('../models/models');
 const { ObjectId } = require('mongodb');
-const httpError = require('../utils/httpError');
+const escapeRegex = require('../utils/escapeRegex');
 
 // S1: the organization always comes from the logged-in user's token (req.user.orgId)
 // via withOrg(). Clients store their organizations in the `orgs` array field.
@@ -51,14 +51,14 @@ router.get('/search', requireAuth, (req, res, next) => {
     case "name":
       if (req.query.firstName) {
         const firstNameRegex = new RegExp(
-          `.*${req.query.firstName}.*`,
+          `.*${escapeRegex(req.query.firstName)}.*`,
           regexOptions
         );
         queryArray.push({ firstName: { $regex: firstNameRegex } });
       }
       if (req.query.lastName) {
         const lastNameRegex = new RegExp(
-          `.*${req.query.lastName}.*`,
+          `.*${escapeRegex(req.query.lastName)}.*`,
           regexOptions
         );
         queryArray.push({ lastName: { $regex: lastNameRegex } });
@@ -67,7 +67,7 @@ router.get('/search', requireAuth, (req, res, next) => {
     case "number":
       if (req.query.phoneNumber) {
         const phoneNumberRegex = new RegExp(
-          `.*${req.query.phoneNumber}.*`,
+          `.*${escapeRegex(req.query.phoneNumber)}.*`,
           regexOptions
         );
         queryArray.push({
