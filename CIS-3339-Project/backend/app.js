@@ -56,9 +56,6 @@ app.get('/health', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});
 
 // B2: unknown routes -> 404 in the same JSON shape
 app.use((req, res, next) => {
@@ -69,8 +66,15 @@ app.use((req, res, next) => {
 
 // B2: centralized error handler (must be registered after all routes)
 app.use((err, req, res, next) => {
+    // If a response was already started, let Express handle it
+  if (res.headersSent) return next(err);
   let status = err.statusCode || err.status || 500;
   let message = err.message;
+    // Broken JSON in the request body -> 400
+  if (err.type === 'entity.parse.failed') {
+    status = 400;
+    message = 'Invalid JSON';
+  }
 
   // Mongoose validation error (missing/invalid fields) -> 400
   if (err.name === 'ValidationError') {
@@ -84,6 +88,12 @@ app.use((err, req, res, next) => {
     message = 'Invalid id';
   }
 
+    // Duplicate key (e.g. a username that already exists) -> 409
+  if (err.code === 11000) {
+    status = 409;
+    message = 'Duplicate value: this record already exists';
+  }
+
   // Unexpected server errors: log the details for us, but hide them from the user
   if (status >= 500) {
     console.error(err);
@@ -91,4 +101,8 @@ app.use((err, req, res, next) => {
   }
 
   res.status(status).json({ error: message });
+});
+// Start the server last, after all routes and handlers are set up
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
 });
