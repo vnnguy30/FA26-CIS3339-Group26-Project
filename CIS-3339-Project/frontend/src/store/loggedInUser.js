@@ -28,7 +28,9 @@ export const useLoggedInUserStore = defineStore({
           role: decodedToken.role,
           name: decodedToken.name
         });
-        this.$router.push("/");
+        // go back to the page the user originally wanted (set by the router guard)
+        const redirect = this.$router.currentRoute.value.query.redirect;
+        this.$router.push(typeof redirect === "string" && redirect.startsWith("/") ? redirect : "/");
         toast.success("Login Sucessful!")
 
       } catch ( error ) {

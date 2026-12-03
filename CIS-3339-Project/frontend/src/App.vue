@@ -5,7 +5,7 @@
     <div id="_container" class="min-h-screen">
       <header class="w-full">
         <section class="text-center">
-          <img class="m-auto" src="@\assets\DanPersona.svg" />
+          <img class="m-auto" src="@/assets/DanPersona.svg" />
         </section>
         <!--Navigation bar-->
         <nav class="mt-10">
@@ -91,13 +91,11 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
 import { useLoggedInUserStore } from './store/loggedInUser';
 import { useToast } from 'vue-toastification';
 import { useApi } from './composables/useApi';
 import apiClient from './api/api';
 
-const router = useRouter();
 const toast = useToast();
 const user = useLoggedInUserStore();
 
@@ -112,18 +110,8 @@ const loadOrgName = async () => {
   await fetchOrgName();
   if (error.value) {
     toast.error(error.value);
-  } else if (orgData.value && orgData.value.name) {
-    orgName.value = orgData.value.name;
-  }
-};
-
-// Handled directly via the Pinia store action
-const logout = () => {
-  try {
-    user.logout();
-    router.push('/');
-  } catch (err) {
-    toast.error('Logout error: ' + err.message);
+  } else if (orgData.value) {
+    orgName.value = orgData.value;
   }
 };
 
