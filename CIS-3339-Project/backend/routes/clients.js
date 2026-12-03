@@ -11,8 +11,8 @@ const { withOrg, stripOrgFields } = require('../utils/withOrg');
 
 // importing data model schemas
 const { clients, events } = require('../models/models');
-const { ObjectId } = require('mongodb');
 const escapeRegex = require('../utils/escapeRegex');
+const httpError = require('../utils/httpError');
 
 // S1: the organization always comes from the logged-in user's token (req.user.orgId)
 // via withOrg(). Clients store their organizations in the `orgs` array field.

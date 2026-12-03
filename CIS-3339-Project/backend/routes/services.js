@@ -43,11 +43,11 @@ router.get('/search', requireAuth, (req, res, next) => {
   const dbQuery = withOrg({}, req);
   switch (req.query.searchBy) {
     case 'name':
-      dbQuery.name = { $regex: `${req.query.name}`, $options: "i" };
+      dbQuery.name = { $regex: escapeRegex(req.query.name), $options: "i" };
       break;
     case 'description':
       dbQuery.description = {
-        $regex: `${req.query.description}`,
+        $regex: escapeRegex(req.query.description),
         $options: "i",
       };
       break;

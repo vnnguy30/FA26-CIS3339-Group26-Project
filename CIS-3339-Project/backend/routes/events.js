@@ -11,7 +11,7 @@ const { withOrg, stripOrgFields } = require("../utils/withOrg");
 // importing data model schemas
 const { events, clients } = require("../models/models");
 const httpError = require("../utils/httpError");
-const escapeRegex = require('../utils/escapeRegex');
+const escapeRegex = require("../utils/escapeRegex");
 
 // API endpoint to get all events for org
 router.get("/", requireAuth, (req, res, next) => {
@@ -46,7 +46,7 @@ router.get("/search/", requireAuth, (req, res, next) => {
   const dbQuery = withOrg({}, req);
   switch (req.query.searchBy) {
     case "name":
-      dbQuery.name = { $regex: `${req.query.name}`, $options: "i" };
+      dbQuery.name = { $regex: escapeRegex(req.query.name), $options: "i" };
       break;
     case "date":
       dbQuery.date = req.query.eventDate;
