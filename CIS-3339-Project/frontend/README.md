@@ -68,16 +68,21 @@ Assets are referenced with absolute paths (`/assets/...`, `base: '/'` in `vite.c
 
 ## Deployment steps used by this team
 
-- Host: `[Netlify / Vercel / Render / other]`
-- Deployed frontend URL: `[https://...]`
-- Deployed backend URL: `[https://...]`
-- Repository connection: `[GitHub repo, branch main]`
-- Base directory: `frontend`
-- Build command: `npm run build`
-- Publish directory: `dist`
-- Environment variable set on the host: `VITE_ROOT_API=[deployed backend URL]`
-- SPA fallback: `[public/_redirects / vercel.json / dashboard rewrite]`
-- Backend `CORS_ORIGIN` set to: `[exact deployed frontend origin, e.g. https://example.netlify.app]`
+Our team did **not** deploy the frontend to a hosting service. We build it and serve the production build locally.
+
+- Host: none. The app runs locally.
+- Deployed frontend URL: none. The production build is served at http://localhost:5173.
+- Deployed backend URL: none. The backend runs locally at http://localhost:3000 and uses a MongoDB Atlas database.
+- Install: `npm install` in `frontend`
+- Build command: `npm run build` (writes the static site to `dist/`)
+- Serve command: `npm run preview` (serves `dist/` at http://localhost:5173)
+- Environment variable: `VITE_ROOT_API=http://localhost:3000`, read from `frontend/.env` at build time
+- SPA fallback: the preview server already returns `index.html` for nested routes. `public/_redirects` is included for Netlify and Cloudflare Pages if the site is hosted later.
+- Backend `CORS_ORIGIN`: `http://localhost:5173`
+
+Full run order, including the backend and database setup, is in `backend/README.md` under "Deployment (how we run this project)".
+
+The sections below describe how the same build would be hosted on a static hosting service. We did not use them.
 
 ## Connecting the deployed frontend to the deployed backend
 
